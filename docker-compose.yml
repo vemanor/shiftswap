@@ -1,0 +1,15 @@
+# Docker runs PostgreSQL in a CONTAINER: an isolated package with its own files and settings.
+# Everyone on a team gets the same version, and nothing is installed into your own system.
+# Local development only. Use a real password, stored as a secret, when you deploy.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: shifts
+    ports: ["127.0.0.1:15432:5432"]
+    volumes:
+      - ./db/create_test_db.sql:/docker-entrypoint-initdb.d/create_test_db.sql
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:
